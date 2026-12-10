@@ -77,3 +77,5 @@ describe('OctoFit presentation contract', () => {
     });
   }
 });
+
+//according to Copilot all tests are good to go
