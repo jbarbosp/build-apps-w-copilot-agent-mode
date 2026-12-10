@@ -29,7 +29,9 @@ export default function Teams() {
               <li className="list-group-item" key={`${team.name}-${index}`}>
                 <strong>{team.name}</strong>
                 {team.mascot ? ` - ${team.mascot}` : ''}
-                {team.members?.length ? ` (${team.members.length} members)` : ''}
+                {team.members?.length
+                  ? ` (${team.members.length} ${team.members.length === 1 ? 'member' : 'members'})`
+                  : ''}
               </li>
             ))}
           </ul>}
