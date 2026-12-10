@@ -30,20 +30,38 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: React 19/Vite/Router/Bootstrap and shared API client in frontend/src.
+- Logic tier decision: Express/TypeScript routes and services in backend/src, serving /api/* on port 8000.
+- Data tier decision: Mongoose models and seed.ts store data in MongoDB on port 27017.
+- Activity tracking approach:Implement octofitService.ts:
+*Activity validation and creation.
+*Team validation and creation.
+*Ranked leaderboard aggregation.
+*User-specific workout recommendations.
+- Team management approach:Run the data and API contract suites separately, fixing only failures relevant to each tier.
+- Leaderboard approach: Finish with both builds; do not advance frontend work until the API contract passes.
+- Workout suggestions approach: Add loading, empty, and accessible error states to every route. Replace presentation placeholders with API-backed components using client.ts.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
+4 of 5 fail in data.contract.test.ts.
+Missing User required fields and validation.
+Missing Team required name/mascot and members default.
+Missing Activity required references, minutes, points, type, and date.
+Missing Workout required focus, duration, and difficulty.
+Idempotent seeding is the one passing data test.
 - API command: `npm run test:api --prefix octofit-tracker/backend`
+4 of 4 fail in api.contract.test.ts.
+Activity creation returns 501.
+Team creation returns 501.
+Leaderboard currently returns an empty array.
+Workout suggestions lack personalized reason and matching behavior.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
+15 of 15 fail in app.contract.test.tsx.
+Components only render placeholder cards.
+API data, loading states, empty states, alerts, and workout-specific requests are missing.
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
